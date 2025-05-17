@@ -1,0 +1,39 @@
+<%= form_with(model: event, local: true, class: "mb-3") do |form| %>
+  <div class="mb-3">
+    <%= form.label :name, "Назва події", class: "form-label" %>
+    <%= form.text_field :name, class: "form-control" %>
+  </div>
+
+  <% if @event.errors.any? %>
+    <div class="alert alert-danger">
+      <h4>Помилки при створенні події:</h4>
+      <ul>
+        <% @event.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :date, "Дата", class: "form-label" %>
+    <%= form.datetime_select :date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :participants, "Учасники (через кому)", class: "form-label" %>
+    <%= form.text_field :participants_list, value: event.participants.map(&:name).join(", "), class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :locations, "Місця проведення (через кому)", class: "form-label" %>
+    <%= form.text_field :locations_list, value: event.locations.map(&:name).join(", "), class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, "Опис", class: "form-label" %>
+    <%= form.text_area :description, rows: 3, class: "form-control" %>
+  </div>
+
+  <%= form.submit class: "btn btn-success" %>
+<% end %>

@@ -1,0 +1,35 @@
+<h1>Події</h1>
+
+<%= link_to "Нова подія", new_event_path, class: "btn btn-primary mb-3" %>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Назва</th>
+      <th>Дата</th>
+      <th>Місця проведення</th>
+      <th>Учасники</th>
+      <th>Дії</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @events.each do |event| %>
+      <tr>
+        <td><%= event.id %></td>
+        <td><%= event.name %></td>
+        <td><%= event.date.strftime("%d.%m.%Y %H:%M") if event.date %></td>
+        <td><%= event.locations.map(&:name).join(", ") %></td>
+<td><%= event.participants.map(&:name).join(", ") %></td>
+
+        <td>
+          <%= link_to "Переглянути", event, class: "btn btn-sm btn-info" %>
+          <%= link_to "Редагувати", edit_event_path(event), class: "btn btn-sm btn-warning" %>
+          <%= form_with(model: event, method: :delete, local: true) do |form| %>
+            <%= form.submit "Видалити", class: "btn btn-sm btn-danger", data: { confirm: "Точно видалити?" } %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

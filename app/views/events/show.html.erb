@@ -1,0 +1,16 @@
+<h2><%= @event.name %></h2>
+
+<p><strong>Дата:</strong> <%= @event.date.strftime("%d.%m.%Y %H:%M") if @event.date %></p>
+
+<p><strong>Учасники:</strong>
+  <%= @event.participants.map(&:name).join(", ") if @event.participants.present? %>
+</p>
+
+<p><strong>Місця проведення:</strong>
+  <%= @event.locations.map(&:name).join(", ") if @event.locations.present? %>
+</p>
+
+<p><strong>Опис:</strong> <%= @event.description %></p>
+
+<%= link_to "Редагувати", edit_event_path(@event), class: "btn btn-warning" %>
+<%= link_to "Назад", events_path, class: "btn btn-secondary" %>
